@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>the best english teacher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="wave-bg" aria-hidden="true"></canvas>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="ניווט ראשי">
+        <div class="brand">
+          <div class="brand-mark">ET</div>
+          <div>
+            <strong>the best english teacher</strong>
+            <span>המורה האנגלי שלך</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="home">
+            <span class="icon">⌂</span>
+            בית
+          </button>
+          <button class="nav-item" data-view="vocab">
+            <span class="icon">Aa</span>
+            אוצר מילים
+          </button>
+          <button class="nav-item" data-view="grammar">
+            <span class="icon">✓</span>
+            דקדוק
+          </button>
+          <button class="nav-item" data-view="texts">
+            <span class="icon">≡</span>
+            טקסטים
+          </button>
+          <button class="nav-item" data-view="listening">
+            <span class="icon">♪</span>
+            שמיעה
+          </button>
+          <button class="nav-item" data-view="homework">
+            <span class="icon">?</span>
+            שיעורי בית
+          </button>
+          <button class="nav-item" data-view="exam">
+            <span class="icon">★</span>
+            למבחן
+          </button>
+          <button class="nav-item" data-view="journey">
+            <span class="icon">⌁</span>
+            מסע
+          </button>
+          <button class="nav-item" data-view="progress">
+            <span class="icon">↗</span>
+            התקדמות
+          </button>
+        </nav>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">אפליקציית לימוד אנגלית</p>
+            <h1 id="pageTitle">בית</h1>
+          </div>
+          <div class="profile-pill" id="profilePill">אין פרופיל</div>
+        </header>
+        <section class="view active" id="view-onboarding">
+          <div class="hero-panel">
+            <div class="hero-content">
+              <p class="eyebrow">מתחילים בכיוון אישי</p>
+              <h2>בוא נבנה לך מורה אנגלית שמתאים לכיתה, למדינה ולרמה שלך.</h2>
+              <p>
+                האפליקציה בעברית, אבל התרגול והדוגמאות באנגלית. בסוף ההגדרה תקבל
+                דשבורד אישי, מבחן רמה קצר והמלצות למידה.
+              </p>
+            </div>
+            <form class="setup-form" id="setupForm">
+              <label>
+                שם
+                <input id="studentName" required placeholder="לדוגמה: יותם" />
+              </label>
+              <label>
+                כיתה
+                <select id="studentGrade" required>
+                  <option value="">בחר כיתה</option>
+                </select>
+              </label>
+              <label>
+                מדינה
+                <input id="studentCountry" required placeholder="לדוגמה: ישראל" />
+              </label>
+              <label>
+                תחומי עניין לטקסטים
+                <input id="studentInterests" placeholder="ספורט, גיימינג, מוזיקה..." />
+              </label>
+              <button class="primary-btn" type="submit">המשך למבחן רמה</button>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="view-placement">
+          <div class="content-grid two">
+            <article class="panel">
+              <p class="eyebrow">מבחן רמה קצר</p>
+              <h2>ענה על 5 שאלות כדי לכוון את הרמה.</h2>
+              <div id="placementQuiz" class="quiz-stack"></div>
+              <button class="primary-btn" id="finishPlacement">סיים וקבל דשבורד</button>
+            </article>
+            <article class="panel soft">
+              <h3>איך זה עובד?</h3>
+              <p>
+                התוצאה משתלבת עם הכיתה והמדינה שבחרת. אחר כך האפליקציה תציע
+                מילים, דקדוק וטקסטים ברמה מתאימה.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-home">
+          <div class="section-header">
+            <span class="section-emoji">👋</span>
+            <div>
+              <h2 class="section-title">שלום!</h2>
+              <p class="section-sub">בוא נתקדם היום</p>
+            </div>
+          </div>
+          <div class="dashboard">
+            <article class="recommendation">
+              <div>
+                <p class="eyebrow">המלצה להיום</p>
+                <h2 id="dailyTitle">נתחיל מתרגול קצר</h2>
+                <p id="dailyText">השלם פרופיל כדי לקבל המלצה.</p>
+                <div class="daily-focus">
+                  <strong>במה להתמקד היום?</strong>
+                  <div class="choice-row">
+                    <button class="choice-btn active" type="button" data-daily-focus="balanced">שילוב חכם</button>
+                    <button class="choice-btn" type="button" data-daily-focus="vocab">יותר אוצר מילים</button>
+                    <button class="choice-btn" type="button" data-daily-focus="grammar">יותר דקדוק</button>
+                  </div>
+                </div>
+              </div>
+              <div class="daily-start">
+                <button class="primary-btn" id="startDailyPractice">התחל תרגול יומי</button>
+                <div class="next-mission" id="nextMission">
+                  <div class="mission-badge">🎯</div>
+                  <div class="mission-info">
+                    <p class="mission-step">שלב 1 מתוך 15</p>
+                    <p class="mission-title">המשימה הבאה: מילים בסיסיות</p>
+                    <div class="mission-progress">
+                      <div class="mission-bar">
+                        <div class="mission-fill" style="width: 0%"></div>
+                      </div>
+                      <span class="mission-pct">0%</span>
+                    </div>
+                  </div>
+                  <button class="mission-btn" type="button" onclick="goToNextMission()">המשך ←</button>
+                </div>
+                <div id="dailyPractice" class="daily-practice"></div>
+              </div>
+            </article>
+
+            <div class="journey-hero-card" id="journeyHeroCard">
+              <div class="journey-left">
+                <p class="journey-eyebrow">🗺️ המסע שלך</p>
+                <h2 class="journey-title">שלב 1 — מילים בסיסיות</h2>
+                <p class="journey-sub">עולם 1 מתוך 3 · 0 תחנות הושלמו</p>
+              </div>
+
+              <div class="journey-center">
+                <div class="journey-path">
+                  <div class="jp-station current pulse">1</div>
+                  <div class="jp-line"></div>
+                  <div class="jp-station locked">🔒</div>
+                  <div class="jp-line"></div>
+                  <div class="jp-station locked">🔒</div>
+                  <div class="jp-line"></div>
+                  <div class="jp-station locked">🔒</div>
+                  <div class="jp-line"></div>
+                  <div class="jp-station locked">🔒</div>
+                </div>
+                <div class="journey-labels">
+                  <span>מילים</span>
+                  <span></span>
+                  <span>משפטים</span>
+                  <span></span>
+                  <span>הווה</span>
+                  <span></span>
+                  <span>שאלות</span>
+                  <span></span>
+                  <span>בוחן</span>
+                </div>
+              </div>
+
+              <div class="journey-right">
+                <button class="journey-cta" type="button" onclick="navigateTo('view-journey')">
+                  המשך המסע
+                  <span class="journey-arrow">←</span>
+                </button>
+                <p class="journey-xp">+50 XP מחכים לך</p>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="action-card" data-jump="vocab">
+                <span>Aa</span>
+                <strong>אוצר מילים</strong>
+                <small>כרטיסיות, התאמות ומשפטים</small>
+              </button>
+              <button class="action-card" data-jump="grammar">
+                <span>✓</span>
+                <strong>דקדוק</strong>
+                <small>לימוד קצר או תרגול</small>
+              </button>
+              <button class="action-card" data-jump="texts">
+                <span>≡</span>
+                <strong>טקסטים</strong>
+                <small>אנסינים ושאלות הבנה</small>
+              </button>
+              <button class="action-card" data-jump="listening">
+                <span>♪</span>
+                <strong>הבנת שמיעה</strong>
+                <small>שמע ובחר תשובה</small>
+              </button>
+            </div>
+
+            <div class="content-grid four">
+              <article class="stat-card">
+                <span>XP</span>
+                <strong id="pointsStat">0</strong>
+              </article>
+              <article class="stat-card">
+                <span>רמה</span>
+                <strong id="levelStat">-</strong>
+              </article>
+              <article class="stat-card">
+                <span>מילים לחזרה</span>
+                <strong id="reviewStat">0</strong>
+              </article>
+              <article class="stat-card">
+                <span>רצף יומי</span>
+                <strong id="streakStat">0</strong>
+              </article>
+            </div>
+
+            <article class="panel game-hud" aria-label="Gamification progress">
+              <div class="game-hud-top">
+                <div>
+                  <p class="eyebrow">Game Progress</p>
+                  <h3 id="gameLevelTitle">Level 1</h3>
+                  <p id="gameStageText">מתחילים לצבור XP ולעלות רמות.</p>
+                </div>
+                <div class="coin-wallet">
+                  <span>מטבעות</span>
+                  <strong id="coinStat">0</strong>
+                </div>
+              </div>
+              <div class="xp-track" aria-label="XP progress">
+                <div class="xp-fill" id="xpProgressFill"></div>
+                <div class="xp-milestones">
+                  <span>התחלה</span>
+                  <span>התחממות</span>
+                  <span>שיפור</span>
+                  <span>שליטה</span>
+                </div>
+              </div>
+              <div class="game-metrics">
+                <span id="xpProgressText">0 / 30 XP</span>
+                <span id="correctStreakStat">רצף תשובות: 0</span>
+                <span id="adaptiveLevelStat">קושי: רגיל</span>
+                <span id="nextLevelTip">ענה נכון על 3 שאלות כדי להתקדם מהר יותר</span>
+                <button class="secondary-btn compact-btn" id="saveStreakBtn" type="button">הצל רצף</button>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-vocab">
+          <div class="section-header">
+            <span class="section-emoji">📚</span>
+            <div>
+              <h2 class="section-title">אוצר מילים</h2>
+              <p class="section-sub">בחר איך תרצה ללמוד</p>
+            </div>
+          </div>
+          <div class="steps-bar" data-steps-for="vocab">
+            <div class="step active"><span class="step-num">1</span><span class="step-label">הבן את הנושא</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">2</span><span class="step-label">תרגל</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">3</span><span class="step-label">בדוק את עצמך</span></div>
+          </div>
+          <div class="try-now-banner" data-quick-try="vocab">
+            <div class="try-now-text"><span class="try-emoji">✨</span><div><p class="try-title">תנסה עכשיו!</p><p class="try-sub">תרגיל קצר ב-60 שניות</p></div></div>
+            <button class="try-now-btn" type="button" onclick="startQuickTry('vocab')">התחל →</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">אוצר מילים</p>
+              <h2>מילים קשות לפי הרמה שלך</h2>
+            </div>
+            <button class="secondary-btn" id="openExamWords">הכנס מילים למבחן</button>
+          </div>
+          <div class="learning-choice-panel">
+            <div>
+              <strong>מה אתה רוצה ללמוד?</strong>
+              <p>בחר מילים לפי הרמה שלך או מילים שאתה מכניס למבחן.</p>
+            </div>
+            <div class="choice-row">
+              <button class="choice-btn active" type="button" data-jump="vocab">מילים לפי רמה</button>
+              <button class="choice-btn" type="button" data-jump="exam">מילים למבחן</button>
+            </div>
+            <div>
+              <strong>איך לתרגל?</strong>
+              <p>בחר את סוג התרגול שמתאים לך עכשיו.</p>
+            </div>
+          </div>
+          <div class="mode-tabs" role="tablist">
+            <button class="tab active" data-vocab-mode="flashcards">כרטיסיות</button>
+            <button class="tab" data-vocab-mode="translate">תרגום</button>
+            <button class="tab" data-vocab-mode="choice">אמריקאי</button>
+            <button class="tab" data-vocab-mode="complete">השלמה</button>
+            <button class="tab" data-vocab-mode="match">התאמה</button>
+            <button class="tab" data-vocab-mode="error">מצא טעות</button>
+          </div>
+          <div class="panel" id="vocabExercise"></div>
+        </section>
+
+        <section class="view" id="view-grammar">
+          <div class="section-header">
+            <span class="section-emoji">✏️</span>
+            <div>
+              <h2 class="section-title">דקדוק</h2>
+              <p class="section-sub">תרגל את הכללים</p>
+            </div>
+          </div>
+          <div class="steps-bar" data-steps-for="grammar">
+            <div class="step active"><span class="step-num">1</span><span class="step-label">הבן את הנושא</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">2</span><span class="step-label">תרגל</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">3</span><span class="step-label">בדוק את עצמך</span></div>
+          </div>
+          <div class="try-now-banner" data-quick-try="grammar">
+            <div class="try-now-text"><span class="try-emoji">✨</span><div><p class="try-title">תנסה עכשיו!</p><p class="try-sub">תרגיל קצר ב-60 שניות</p></div></div>
+            <button class="try-now-btn" type="button" onclick="startQuickTry('grammar')">התחל →</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">דקדוק</p>
+              <h2>בחר נושא או קבל המלצה</h2>
+            </div>
+            <div class="grammar-controls">
+              <select id="grammarTopic"></select>
+              <button class="secondary-btn" id="toggleMixedGrammar" type="button">תרגול כמה זמנים</button>
+              <button class="secondary-btn" id="learnAllTenses" type="button">ללמוד את כל הזמנים</button>
+            </div>
+          </div>
+          <div class="multi-tense-panel" id="multiTensePanel" hidden>
+            <div>
+              <strong>בחר זמנים לתרגול מעורב</strong>
+              <p>האפליקציה תעבור בין הזמנים שבחרת בכל שאלה.</p>
+            </div>
+            <div class="choice-row">
+              <button class="choice-btn" id="selectAllTenses" type="button">סמן את כל הזמנים</button>
+            </div>
+            <div class="tense-picker" id="tensePicker"></div>
+          </div>
+          <div class="learning-choice-panel">
+            <div>
+              <strong>מה אתה רוצה ללמוד?</strong>
+              <p>בחר זמן אחד, או הפעל תרגול כמה זמנים כדי לערבב ביניהם.</p>
+            </div>
+            <div class="choice-row">
+              <button class="choice-btn active" type="button" data-grammar-mode="fill">השלמת משפטים</button>
+              <button class="choice-btn" type="button" data-grammar-mode="fix">תיקון שגיאות</button>
+              <button class="choice-btn" type="button" data-grammar-mode="choice">בחירה אמריקאית</button>
+            </div>
+          </div>
+          <div class="content-grid two">
+            <article class="panel">
+              <h3>לימוד קצר</h3>
+              <div id="grammarLesson"></div>
+            </article>
+            <article class="panel">
+              <h3>תרגול</h3>
+              <div class="mode-tabs compact">
+                <button class="tab active" data-grammar-mode="fill">השלמה</button>
+                <button class="tab" data-grammar-mode="fix">תיקון</button>
+                <button class="tab" data-grammar-mode="choice">אמריקאי</button>
+              </div>
+              <div id="grammarExercise"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-texts">
+          <div class="section-header">
+            <span class="section-emoji">📖</span>
+            <div>
+              <h2 class="section-title">טקסטים</h2>
+              <p class="section-sub">קרא והבן</p>
+            </div>
+          </div>
+          <div class="steps-bar" data-steps-for="texts">
+            <div class="step active"><span class="step-num">1</span><span class="step-label">הבן את הנושא</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">2</span><span class="step-label">תרגל</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">3</span><span class="step-label">בדוק את עצמך</span></div>
+          </div>
+          <div class="try-now-banner" data-quick-try="texts">
+            <div class="try-now-text"><span class="try-emoji">✨</span><div><p class="try-title">תנסה עכשיו!</p><p class="try-sub">תרגיל קצר ב-60 שניות</p></div></div>
+            <button class="try-now-btn" type="button" onclick="startQuickTry('texts')">התחל →</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">טקסטים ואנסינים</p>
+              <h2>קרא באנגלית וענה בעברית</h2>
+            </div>
+            <button class="secondary-btn" id="generateText">צור אנסין</button>
+          </div>
+          <div class="learning-choice-panel">
+            <div>
+              <strong>מה אתה רוצה ללמוד?</strong>
+              <p>בחר אנסין שהאפליקציה יוצרת או טקסט שאתה מכניס בעצמך.</p>
+            </div>
+            <div class="choice-row">
+              <button class="choice-btn active" type="button" id="generateTextTop">אנסין לפי רמה</button>
+              <button class="choice-btn" type="button" id="focusCustomText">טקסט שלי</button>
+            </div>
+            <div>
+              <strong>איך לענות?</strong>
+              <p>שאלות אמריקאיות, נכון / לא נכון ותשובה פתוחה.</p>
+            </div>
+          </div>
+          <div class="content-grid two">
+            <article class="panel reading-panel">
+              <textarea id="customText" placeholder="אפשר להדביק כאן טקסט באנגלית משלך..."></textarea>
+              <button class="primary-btn" id="useCustomText">עבוד על הטקסט שלי</button>
+              <div id="readingText" class="reading-text"></div>
+            </article>
+            <article class="panel">
+              <h3>שאלות הבנה</h3>
+              <div id="textQuestions"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-listening">
+          <div class="section-header">
+            <span class="section-emoji">🎧</span>
+            <div>
+              <h2 class="section-title">הבנת שמיעה</h2>
+              <p class="section-sub">שמע ובחר תשובה</p>
+            </div>
+          </div>
+          <div class="steps-bar" data-steps-for="listening">
+            <div class="step active"><span class="step-num">1</span><span class="step-label">הבן את הנושא</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">2</span><span class="step-label">תרגל</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">3</span><span class="step-label">בדוק את עצמך</span></div>
+          </div>
+          <div class="try-now-banner" data-quick-try="listening">
+            <div class="try-now-text"><span class="try-emoji">✨</span><div><p class="try-title">תנסה עכשיו!</p><p class="try-sub">תרגיל קצר ב-60 שניות</p></div></div>
+            <button class="try-now-btn" type="button" onclick="startQuickTry('listening')">התחל →</button>
+          </div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">הבנת שמיעה</p>
+              <h2>שמע קטע קצר ובחר מה שמעת</h2>
+            </div>
+            <button class="secondary-btn" id="newListeningClip">קטע חדש</button>
+          </div>
+          <div class="learning-choice-panel">
+            <div>
+              <strong>איך זה עובד?</strong>
+              <p>האפליקציה משמיעה משפט קצר באנגלית. אין מיקרופון ואין הקלטה.</p>
+            </div>
+            <div class="choice-row">
+              <button class="choice-btn active" type="button" id="playListeningClip">השמע קטע</button>
+              <button class="choice-btn" type="button" id="repeatListeningClip">השמע שוב</button>
+            </div>
+          </div>
+          <div class="content-grid two">
+            <article class="panel" id="listeningCard">
+              <h3>קטע שמיעה</h3>
+              <p>לחץ על השמע קטע כדי להתחיל.</p>
+            </article>
+            <article class="panel">
+              <h3>מה שמעת?</h3>
+              <div id="listeningExercise"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-homework">
+          <div class="section-header">
+            <span class="section-emoji">📋</span>
+            <div>
+              <h2 class="section-title">שיעורי בית</h2>
+              <p class="section-sub">המשימות שלך להיום</p>
+            </div>
+          </div>
+          <div class="steps-bar" data-steps-for="homework">
+            <div class="step active"><span class="step-num">1</span><span class="step-label">הבן את הנושא</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">2</span><span class="step-label">תרגל</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">3</span><span class="step-label">בדוק את עצמך</span></div>
+          </div>
+          <div class="try-now-banner" data-quick-try="homework">
+            <div class="try-now-text"><span class="try-emoji">✨</span><div><p class="try-title">תנסה עכשיו!</p><p class="try-sub">תרגיל קצר ב-60 שניות</p></div></div>
+            <button class="try-now-btn" type="button" onclick="startQuickTry('homework')">התחל →</button>
+          </div>
+          <div class="learning-choice-panel">
+            <div>
+              <strong>מה אתה רוצה ללמוד?</strong>
+              <p>הכנס משפט, שאלה או תרגיל שלא הצלחת, ואז בחר לקבל רמז והסבר.</p>
+            </div>
+            <div class="choice-row">
+              <button class="choice-btn active" type="button" id="focusHomework">להכניס שאלה</button>
+              <button class="choice-btn" type="button" id="runHomeworkHelp">לקבל הסבר</button>
+            </div>
+          </div>
+          <div class="content-grid two">
+            <article class="panel">
+              <p class="eyebrow">עזרה בשיעורי בית</p>
+              <h2>הדבק שאלה או משפט שלא הבנת</h2>
+              <textarea id="homeworkInput" placeholder="לדוגמה: I has a dog - למה זה לא נכון?"></textarea>
+              <button class="primary-btn" id="helpHomework">קבל עזרה</button>
+            </article>
+            <article class="panel soft" id="homeworkAnswer">
+              <h3>הסבר יופיע כאן</h3>
+              <p>האפליקציה תיתן רמז, הסבר קצר ודוגמה באנגלית.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-exam">
+          <div class="section-header">
+            <span class="section-emoji">🎯</span>
+            <div>
+              <h2 class="section-title">למבחן</h2>
+              <p class="section-sub">תתכונן בחכמה</p>
+            </div>
+          </div>
+          <div class="steps-bar" data-steps-for="exam">
+            <div class="step active"><span class="step-num">1</span><span class="step-label">הבן את הנושא</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">2</span><span class="step-label">תרגל</span></div>
+            <div class="step-line"></div>
+            <div class="step"><span class="step-num">3</span><span class="step-label">בדוק את עצמך</span></div>
+          </div>
+          <div class="try-now-banner" data-quick-try="exam">
+            <div class="try-now-text"><span class="try-emoji">✨</span><div><p class="try-title">תנסה עכשיו!</p><p class="try-sub">תרגיל קצר ב-60 שניות</p></div></div>
+            <button class="try-now-btn" type="button" onclick="startQuickTry('exam')">התחל →</button>
+          </div>
+          <div class="exam-score-bar panel">
+            <div class="score-ring" id="examScoreRing">0%</div>
+            <div class="score-main">
+              <div class="score-copy">
+                <strong>ציון תרגול למבחן</strong>
+                <span id="examScoreText">0 נכון מתוך 0</span>
+              </div>
+              <div class="exam-progress-track">
+                <div id="examScoreFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="exam-tabs" role="tablist" aria-label="קטגוריות למידה למבחן">
+            <button class="exam-tab active" type="button" data-exam-category="vocab">📝 אוצר מילים</button>
+            <button class="exam-tab" type="button" data-exam-category="grammar">✏️ דקדוק</button>
+            <button class="exam-tab" type="button" data-exam-category="text">📖 טקסט</button>
+          </div>
+
+          <div class="exam-mode-grid" id="examModeGrid"></div>
+          <div id="examSetup" class="panel exam-setup"></div>
+          <div id="examPractice" class="panel exam-practice-area"></div>
+        </section>
+
+        <section class="view" id="view-journey">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Learning Path</p>
+              <h2>מפת המסע שלך באנגלית</h2>
+            </div>
+          </div>
+          <div id="journeyMap" class="journey-map"></div>
+        </section>
+
+        <section class="view" id="view-progress">
+          <div class="section-header">
+            <span class="section-emoji">⭐</span>
+            <div>
+              <h2 class="section-title">פרופיל</h2>
+              <p class="section-sub">ההתקדמות והעיטורים שלך</p>
+            </div>
+          </div>
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">התקדמות</p>
+              <h2>מה חזק ומה לתרגל</h2>
+            </div>
+          </div>
+          <div class="content-grid three">
+            <article class="panel">
+              <h3>חוזקות</h3>
+              <ul id="strengthList"></ul>
+            </article>
+            <article class="panel">
+              <h3>צריך חיזוק</h3>
+              <ul id="weaknessList"></ul>
+            </article>
+            <article class="panel">
+              <h3>הישגים</h3>
+              <ul id="badgeList"></ul>
+            </article>
+          </div>
+          <div class="content-grid two gamification-grid">
+            <article class="panel">
+              <p class="eyebrow">Visual Progress</p>
+              <h3>התמונה הגדולה</h3>
+              <div class="metric-grid">
+                <div>
+                  <span>מילים שנלמדו</span>
+                  <strong id="wordsLearnedStat">0</strong>
+                </div>
+                <div>
+                  <span>אחוז הצלחה</span>
+                  <strong id="successRateStat">0%</strong>
+                </div>
+                <div>
+                  <span>רצף הכי טוב</span>
+                  <strong id="bestStreakStat">0</strong>
+                </div>
+              </div>
+              <div class="chart-bars" id="improvementBars"></div>
+            </article>
+            <article class="panel challenge-card">
+              <p class="eyebrow">Challenges</p>
+              <h3>אתגרים קצרים</h3>
+              <p id="challengeStatus">בחר אתגר, ואז ענה על תרגילים רגילים. התוצאה תתעדכן בזמן אמת.</p>
+              <div class="choice-row">
+                <button class="choice-btn" id="startTimedChallenge" type="button">נגד זמן</button>
+                <button class="choice-btn" id="startAiChallenge" type="button">נגד AI</button>
+              </div>
+              <div class="challenge-score" id="challengeScore">אין אתגר פעיל</div>
+            </article>
+          </div>
+          <article class="panel rewards-shop">
+            <div class="section-head inline-head">
+              <div>
+                <p class="eyebrow">Rewards</p>
+                <h3>חנות מטבעות</h3>
+              </div>
+              <strong id="coinWallet">0 מטבעות</strong>
+            </div>
+            <div class="shop-grid" id="shopItems"></div>
+          </article>
+          <article class="panel badges-panel">
+            <div class="section-head inline-head">
+              <div>
+                <p class="eyebrow">עיטורים</p>
+                <h3>תגים שהרווחת בדרך</h3>
+              </div>
+            </div>
+            <div id="badgesGrid" class="badges-grid"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="micro-feedback" id="microFeedback" aria-live="polite"></div>
+    <button class="learning-guide" id="learningGuide" type="button" aria-label="מדריך למידה">
+      <span class="guide-sign" id="guideSign">!?Ready to learn</span>
+      <span class="guide-body">
+        <span class="guide-face"><span></span></span>
+        <span class="guide-torso"></span>
+      </span>
+    </button>
+    <div class="level-up-overlay" id="levelUpOverlay" aria-live="assertive">
+      <div>
+        <span>כל הכבוד! Level Up</span>
+        <strong id="levelUpText">Level 2</strong>
+        <p id="levelUpMessage">יפה מאוד, ההתקדמות שלך נראית לעין.</p>
+        <div class="level-next-box" id="levelNextBox">כדי לעבור לרמה הבאה צריך עוד XP ותרגול קצר.</div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
